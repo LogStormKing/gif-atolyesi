@@ -1,0 +1,15 @@
+# kurulumda oluşur (kur.bat)
+.venv/
+modeller/
+araclar/
+*.lnk
+
+# kişisel çalışma kayıtları ve yedekler
+veri/
+yedek/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tmp
+*.yarim

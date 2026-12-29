@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="atolye" content="%ANAHTAR%">
+<title>GIF Atölyesi</title>
+<link rel="icon" href="/web/simge.ico">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<aside id="yan">
+  <div class="marka"><img src="/web/simge.png" alt="" width="28" height="28"><b>GIF Atölyesi</b></div>
+  <button id="videoSec" class="ana">Video ekle</button>
+  <button id="netAc" title="Elindeki GIF ve resimleri netleştirir, büyütür">GIF netleştir</button>
+  <nav id="videolar" aria-label="Videolar"></nav>
+  <div class="altlik">
+    <button data-ac="gelen">Yapılacak</button><button id="setlerAc" title="Hazır setleri profilde gör, preset yap">Setler</button><button id="ayarAc">Ayarlar</button>
+  </div>
+</aside>
+<main id="govde"></main>
+<div id="birakAlani" hidden><p>Buraya bırak</p></div>
+<dialog id="duzen" aria-label="Klibi düzenle"></dialog>
+<dialog id="kutu"></dialog>
+<div id="iletiler" role="status" aria-live="polite" popover="manual"></div>
+<input type="file" id="dosya" accept="video/*,.mkv,.flv,.ts" multiple hidden>
+<input type="file" id="gorselDosya" accept=".gif,.webp,.png,.apng,.jpg,.jpeg,.bmp" multiple hidden>
+<script src="/web/app.js"></script>
+</body>
+</html>
