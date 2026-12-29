@@ -14,8 +14,8 @@ Her şey bilgisayarında çalışır, videolar dışarı gönderilmez. İnternet
 ## Kurulum
 Windows 10 ya da 11 ve yaklaşık 1 GB boş yer gerekir. Ekran kartı işi hızlandırır ama şart değildir.
 
-1. Depoyu indir (**Code → Download ZIP**) ve boş bir klasörün içine ayıkla. Uygulama `Yapılacak` ve `Setler` klasörlerini kendi klasörünün yanında kullanır.
-2. `kur.bat`'a çift tıkla, "Hazır" yazana kadar bekle. Python ya da ffmpeg yoksa winget ile yükler, modelleri indirip doğrular.
+1. [Son sürümü indir](https://github.com/LogStormKing/gif-atolyesi/releases/latest) (`GIF_Atolyesi_v….zip`). Zip'e sağ tıklayıp **Tümünü ayıkla** de ve boş bir klasöre çıkar. Uygulama `Yapılacak` ve `Setler` klasörlerini kendi klasörünün yanında kullanır.
+2. `kur.bat`'a çift tıkla, "Hazır" yazana kadar bekle. Python ya da ffmpeg yoksa winget ile yükler, modelleri indirip doğrular. Windows uyarı gösterirse **Ek bilgi**, sonra **Yine de çalıştır** de.
 3. Oluşan **GIF Atölyesi** kısayoluna çift tıkla.
 
 İlk seferde "Kurulum tamamlanamadı" derse `kur.bat`'ı bir kez daha çalıştır. Klasörün yerini değiştirirsen `.venv` klasörünü silip yeniden kur.
