@@ -33,3 +33,6 @@ Windows 10 ya da 11 ve yaklaşık 1 GB boş yer gerekir. Ekran kartı işi hızl
 Modeller depoda yoktur, `kur.bat` indirir.
 - Yüz ve kafa bulma: [deepghs](https://huggingface.co/deepghs) (MIT)
 - Netleştirme: [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (BSD-3-Clause)
+
+## Lisans
+[MIT](LICENSE). İndirilen modeller kendi lisanslarıyla gelir.
