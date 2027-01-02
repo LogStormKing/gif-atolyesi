@@ -180,7 +180,12 @@ Yalnız düzeltme:
 - [x] Kurulu sürümde kullanıcının dosyaları `Videolar\GIF Atölyesi`'nde, kayıtlar `%LOCALAPPDATA%\GIF Atolyesi`'nde; güncelleme ve kaldırma onlara dokunmaz
 - [x] Küçük ya da ölçeklemesi yüksek ekranda pencere taşıyor, alttaki düğmeler görünmüyordu; artık büyütülmüş açılır
 
-Yeni sürüm çıkarma: `atolye/__init__.py`'de `SURUM`'u artır, `paket/SURUM_NOTU.md`'yi yaz, `v<sürüm>` etiketini gönder. GitHub derler, temiz Windows'ta kurup dener, geçerse sürüm sayfasına koyar. Önce denemek için `deneme/…` adlı dala gönder.
+Yeni sürüm çıkarma: `atolye/__init__.py`'de `SURUM`'u artır, `paket/SURUM_NOTU.md`'yi yaz, `v<sürüm>` etiketini gönder. GitHub derler ve temiz Windows'ta kurup dener. Geçerse dosyayı indirip sürümü aç:
+```
+gh run download -n kurulum
+gh release create v1.3.0 GIF_Atolyesi_Kurulum.exe --verify-tag --title "GIF Atölyesi v1.3.0" --notes-file paket/SURUM_NOTU.md
+```
+Önce denemek için `deneme/…` adlı dala gönder.
 
 ## 5. Bilinen eksikler
 Onaylı setlerle karşılaştırma (`testler/onayli_kiyas.py`, Setler'e yalnız okuma) 103 GIF'i videolarda buluyor: 84'ü işaretli, 18'i işaretsiz aday olarak geliyor, 1'i hiç gelmiyor.

@@ -1,5 +1,5 @@
 # Kurulum exe'sini derler, hiç kurulmamış iki Windows'ta kurup dener.
-# v* etiketi gönderilirse sürüm sayfasına koyar; deneme/ ile başlayan dallarda yalnız dener.
+# v* etiketinde ve deneme/ ile başlayan dallarda çalışır. Yayınlamaz: geçen dosyayı sürüm sayfasına koyma komutları PLAN.md'de.
 name: Kurulum
 on:
   push:
@@ -57,18 +57,3 @@ jobs:
           path: pencere.png
           if-no-files-found: ignore
           retention-days: 7
-
-  yayinla:
-    if: github.ref_type == 'tag'
-    needs: dene
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v8
-        with:
-          name: kurulum
-      - run: gh release create "$GITHUB_REF_NAME" GIF_Atolyesi_Kurulum.exe --verify-tag --title "GIF Atölyesi $GITHUB_REF_NAME" --notes-file paket/SURUM_NOTU.md
-        env:
-          GH_TOKEN: ${{ github.token }}
