@@ -476,8 +476,8 @@ $("#ayarAc").onclick = () => {
     [h("label", {for: "a_netlik"}, "Kalite artırma (yeni videolarda)"), h("select", {id: "a_netlik", onchange: e => a.netlik = e.target.value},
       Object.entries(KALITE).map(([k, v]) => h("option", {value: k, selected: a.netlik === k}, v)))],
     evet("klasor_izle", "Yapılacak klasörünü izle"), evet("otomatik_cozumle", "Yeni videoyu kendiliğinden çözümle"),
-    h("label", {class: "tam"}, "Şablon klasörü (boşsa uygulamanın bulunduğu klasör)", h("input", {type: "text", value: a.sablon_klasoru, oninput: e => a.sablon_klasoru = e.target.value})),
-    h("div", {class: "tam soluk kucuk"}, M === "bekliyor" ? "Yüz modeli ilk çözümlemede yüklenir." : M ? `Yüz modeli ${M === "CPU" ? "işlemcide" : "ekran kartında"} çalışıyor.` : "Yüz modeli yok, kadrajlar harekete göre seçiliyor. kur.bat ile yüklenir."),
+    h("label", {class: "tam"}, "Şablon klasörü (videolar ve GIF'ler burada durur)", h("input", {type: "text", placeholder: D.durum.sablon, value: a.sablon_klasoru, oninput: e => a.sablon_klasoru = e.target.value})),
+    h("div", {class: "tam soluk kucuk"}, M === "bekliyor" ? "Yüz modeli ilk çözümlemede yüklenir." : M ? `Yüz modeli ${M === "CPU" ? "işlemcide" : "ekran kartında"} çalışıyor.` : "Yüz modeli yok, kadrajlar harekete göre seçiliyor. Kurulumu yeniden çalıştırınca yüklenir."),
     h("div", {class: "tam"}, h("button", {onclick: dene(async () => { const r = await api("temizle", {}); bildir(`${r.mb} MB yer açıldı.`); })}, "Biten projelerin geçici dosyalarını sil")))],
   [["Vazgeç", null], ["Kaydet", async () => {
     await api("ayarlar", a); await yokla(); if (D.p) await yenile();

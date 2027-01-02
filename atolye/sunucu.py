@@ -17,7 +17,7 @@ from pathlib import Path
 
 from . import SURUM, aday, dongu, dosyasec, ekrankarti, gorsel, hazir, isler, netlik, preset, proje, setler, video, yuz
 from .ayar import KARE_HIZI as FH
-from .ayar import KOK, VIDEO_UZANTI, Ayar, hata_metni
+from .ayar import KOK, SABLON, VIDEO_UZANTI, Ayar, hata_metni
 
 WEB = KOK / "web"
 PARCA = 2 << 20             # bir istekte en çok bu kadar video baytı
@@ -262,7 +262,7 @@ class Uygulama:
         for v in V:                                     # kopmuş bir ağ sürücüsü yanıt beklerken bütün uygulama durmasın
             v["var"] = Path(v["var"]).exists()
         V.sort(key=lambda v: -v["eklendi"])
-        return {"videolar": V, "isler": self.isci.liste(), "ayarlar": self.ayar.d, "surum": SURUM,
+        return {"videolar": V, "isler": self.isci.liste(), "ayarlar": self.ayar.d, "surum": SURUM, "sablon": str(SABLON),
                 "yuz_modeli": yuz.durum(False),
                 "gelen": str(self.ayar.gelen), "setler": str(self.ayar.setler), "pencere": self.pencere is not None, "uzantilar": sorted(VIDEO_UZANTI)}
 

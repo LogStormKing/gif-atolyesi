@@ -13,7 +13,9 @@ from pathlib import Path
 KOK = Path(__file__).resolve().parent
 os.chdir(KOK)
 sys.path.insert(0, str(KOK))
-VERI = Path(os.environ.get("ATOLYE_VERI") or KOK / "veri")
+from atolye import ayar  # noqa: E402
+
+VERI = Path(os.environ.get("ATOLYE_VERI") or ayar.VERI)
 VERI.mkdir(parents=True, exist_ok=True)
 OTURUM = VERI / "oturum.json"
 
@@ -102,6 +104,8 @@ def tarayicida_calis(u, adres):
 def main():
     if not tek_kopya():
         return
+    if ayar.PAKET:      # kurulum programı, uygulama açıkken dosyaların üstüne yazmasın diye buna bakar; kapanana kadar açık kalır
+        ctypes.windll.kernel32.CreateMutexW(None, 0, "GIFAtolyesi_acik")
     if sys.stdout is None or "--sunucu" not in sys.argv:    # pythonw'de çıktı yok: günlüğe yaz
         g = VERI / "gunluk.txt"
         if g.exists() and g.stat().st_size > 2_000_000:
@@ -111,9 +115,13 @@ def main():
         sys.stdout.reconfigure(errors="backslashreplace")
         sys.stderr.reconfigure(errors="backslashreplace")
     print(time.strftime("\n--- %Y-%m-%d %H:%M:%S açıldı"))
-    from atolye import ayar, sunucu, yuz
+    from atolye import sunucu, yuz
     ayar.arac("ffmpeg"), ayar.arac("ffprobe")
     u = sunucu.Uygulama(VERI)
+    try:
+        u.ayar.gelen.mkdir(parents=True, exist_ok=True)     # ilk açılışta "Yapılacak" düğmesi boşa düşmesin
+    except OSError as e:
+        print("Yapılacak klasörü açılamadı:", e)
     s, adres = sunucu.baslat(u, int(os.environ.get("ATOLYE_PORT") or 0))
     OTURUM.write_text(json.dumps({"port": s.server_port, "anahtar": u.anahtar}), encoding="utf-8")
     import threading
@@ -212,7 +220,7 @@ if __name__ == "__main__":
     except Exception as e:
         import traceback
         traceback.print_exc()
-        ileti(f"Uygulama açılamadı.\n\n{e}\n\nkur.bat dosyasını çalıştırıp yeniden dene. Ayrıntı: veri\\gunluk.txt")
+        ileti(f"Uygulama açılamadı.\n\n{e}\n\n{ayar.ONAR} Ayrıntı: {VERI / 'gunluk.txt'}")
     # takılı kalan bir iş parçacığı süreci görünmeden yaşatırsa uygulama bir daha açılmazdı
     if sys.stdout:
         sys.stdout.flush()

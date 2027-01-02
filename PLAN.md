@@ -54,7 +54,8 @@ GIF_Atolyesi/
     sunucu.py          yerel HTTP
   web/                 arayüz
   modeller/            yuz, kafa (deepghs, MIT); netlik_hizli, netlik_guclu (Real-ESRGAN, BSD-3)
-  veri/                proje kayıtları, vekil videolar, önizlemeler, günlük
+  veri/                proje kayıtları, vekil videolar, önizlemeler, günlük (kurulu sürümde %LOCALAPPDATA%\GIF Atolyesi)
+  paket/               kurulum exe'si: atolye.spec (PyInstaller), kurulum.iss (Inno Setup), derle.py, dene.py
   testler/
 ```
 
@@ -174,6 +175,12 @@ Yalnız düzeltme:
 - [x] İş sürerken X'e her basışta yeni bir kapatma sorusu açılıyordu; iş başlarken liste okunursa seyrek olarak hata çıkıyordu
 - [x] Tarayıcıda açıkken: düzenleyici açıkken video bırakmak düzenlemeyi yanlış videoya yazıyordu; aynı videoyu yeniden bırakmak `Yapılacak` içinde ikinci kopya bırakıyordu
 
+### 1.3.0
+- [x] Tek dosyalık kurulum: Python, ffmpeg ve modeller içinde, yönetici izni istemez
+- [x] Kurulu sürümde kullanıcının dosyaları `Videolar\GIF Atölyesi`'nde, kayıtlar `%LOCALAPPDATA%\GIF Atolyesi`'nde; güncelleme ve kaldırma onlara dokunmaz
+
+Yeni sürüm çıkarma: `atolye/__init__.py`'de `SURUM`'u artır, `paket/SURUM_NOTU.md`'yi yaz, `v<sürüm>` etiketini gönder. GitHub derler, temiz Windows'ta kurup dener, geçerse sürüm sayfasına koyar. Önce denemek için `deneme/…` adlı dala gönder.
+
 ## 5. Bilinen eksikler
 Onaylı setlerle karşılaştırma (`testler/onayli_kiyas.py`, Setler'e yalnız okuma) 103 GIF'i videolarda buluyor: 84'ü işaretli, 18'i işaretsiz aday olarak geliyor, 1'i hiç gelmiyor.
 
@@ -191,4 +198,4 @@ Onaylı setlerle karşılaştırma (`testler/onayli_kiyas.py`, Setler'e yalnız 
 - Güçlü kalite ekran kartında bile GIF başına yarım dakikayı bulabiliyor.
 
 ## 6. Sonraki özellik adayları
-Tek dosyalık .exe, WebP/AVIF çıktı, montajda ritme göre kesme.
+Kurulum dosyasını imzalama, WebP/AVIF çıktı, montajda ritme göre kesme.

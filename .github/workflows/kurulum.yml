@@ -1,0 +1,74 @@
+# Kurulum exe'sini derler, hiç kurulmamış iki Windows'ta kurup dener.
+# v* etiketi gönderilirse sürüm sayfasına koyar; deneme/ ile başlayan dallarda yalnız dener.
+name: Kurulum
+on:
+  push:
+    tags: ["v*"]
+    branches: ["deneme/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kurulum-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  derle:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Etiket ile uygulamadaki sürüm aynı mı
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: grep -qx "SURUM = \"${GITHUB_REF_NAME#v}\"" atolye/__init__.py
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: "**/gereksinim.txt"
+      - run: pip install -q -r gereksinim.txt -r paket/gereksinim.txt
+      - run: python paket/derle.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kurulum
+          path: paket/yapi/GIF_Atolyesi_Kurulum.exe
+          compression-level: 0
+          retention-days: 7
+
+  dene:
+    needs: derle
+    strategy:
+      fail-fast: false
+      matrix:
+        sistem: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.sistem }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: kurulum
+      - run: python paket/dene.py --goruntu pencere.png --kur GIF_Atolyesi_Kurulum.exe
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: goruntu-${{ matrix.sistem }}
+          path: pencere.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+  yayinla:
+    if: github.ref_type == 'tag'
+    needs: dene
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: kurulum
+      - run: gh release create "$GITHUB_REF_NAME" GIF_Atolyesi_Kurulum.exe --verify-tag --title "GIF Atölyesi $GITHUB_REF_NAME" --notes-file paket/SURUM_NOTU.md
+        env:
+          GH_TOKEN: ${{ github.token }}

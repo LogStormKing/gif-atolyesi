@@ -7,7 +7,7 @@ import pytest
 from conftest import video_yaz
 from test_motor import ziplayan
 
-from atolye import proje, setler, sunucu
+from atolye import ayar as ayar_, proje, setler, sunucu
 
 REHBER = "# Baş\r\n\r\n## Videodan kesilen setler\r\naçıklama\r\n\r\n| Set | pp | banner |\r\n|---|---|---|\r\n| beta (Miku, Teto) | 2 | 1 |\r\n| zeta | 3 | 4 |\r\n\r\nson metin ğüş\r\n"
 
@@ -210,3 +210,12 @@ def test_iptal_ve_bozuk_video(uyg):
     bekle(u, 15)
     assert j["durum"] == "iptal" and u.depo.al(x["id"])["durum"] == "yeni"
     assert not list(u.depo.klasor(x["id"]).glob("*.yarim*"))
+
+
+def test_kurulu_surum_kullanici_dosyasini_program_klasorune_koymaz(monkeypatch, tmp_path):
+    """Program klasörü güncellemede silinip yazılır."""
+    monkeypatch.setenv("LOCALAPPDATA", str(tmp_path))
+    veri, sablon = ayar_.yerler(paket=True)
+    assert veri == tmp_path / "GIF Atolyesi" and sablon.name == "GIF Atölyesi" and sablon.parent.is_dir()
+    assert not any(ayar_.KOK in (y, *y.parents) for y in (veri, sablon))
+    assert ayar_.yerler(paket=False) == (ayar_.KOK / "veri", ayar_.KOK.parent)

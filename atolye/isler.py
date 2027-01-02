@@ -13,7 +13,7 @@ import cv2
 import numpy as np
 
 from . import aday, denetim, ekrankarti, gorsel, netlik, ritim, sahne, uret, video, yuz
-from .ayar import KARE_HIZI as FH, hata_metni, yer_var_mi
+from .ayar import KARE_HIZI as FH, ONAR, hata_metni, yer_var_mi
 from .setler import cope_at, essiz, temiz_ad, yarim_mi
 
 GECICI_YOK = "Bu videonun geçici dosyaları silinmiş. Önce yeniden çözümle."
@@ -302,7 +302,7 @@ class Isci:
         if not Path(p["yol"]).exists():
             raise video.VideoHatasi("Özgün video yerinde yok.")
         if duzey != "kapali" and not netlik.hazir(duzey):
-            raise video.VideoHatasi("Kalite artırma modeli yok. kur.bat'ı çalıştır.")
+            raise video.VideoHatasi(f"Kalite artırma modeli yok. {ONAR}")
         with ekrankarti.KILIT.acele():
             f = uret.kurgula(t, b, o, lambda bas, adet, k: video.kaynak_kareler(p["yol"], b, bas, adet, k),
                              artir=netlik.Artirici(duzey) if duzey != "kapali" else None)[0]
@@ -312,7 +312,7 @@ class Isci:
     def netlestir(self, j):
         e, ayar = j["_ek"], dict(self.ayar.d)
         if e["duzey"] != "kapali" and not netlik.hazir(e["duzey"]):
-            raise video.VideoHatasi("Kalite artırma modeli yok. kur.bat'ı çalıştır.")
+            raise video.VideoHatasi(f"Kalite artırma modeli yok. {ONAR}")
         j["adim"] = "Netleştiriliyor"
         j["sonuc"] = gorsel.netlestir(e["yol"], self.ayar.gelen / gorsel.KLASOR, e["boyut"], e["duzey"], ayar, j["_iptal"],
                                       lambda o: j.__setitem__("ilerleme", .9 * o))
@@ -331,7 +331,7 @@ class Isci:
             raise video.VideoHatasi("Özgün video yerinde yok. Taşındıysa yeniden ekle.")
         duzey = netlik.etkin(p, ayar)
         if duzey != "kapali" and not netlik.hazir(duzey):
-            raise video.VideoHatasi("Kalite artırma modeli yok. kur.bat'ı çalıştır ya da kalite artırmayı kapat.")
+            raise video.VideoHatasi(f"Kalite artırma modeli yok. {ONAR} Olmazsa kalite artırmayı kapat.")
         kok = self.ayar.gelen / p["set"]
         for t in ("pp", "banner"):
             if any(a["tur"] == t for a in L):

@@ -5,7 +5,7 @@ import cv2
 import numpy as np
 
 from . import ekrankarti
-from .ayar import KOK
+from .ayar import KOK, ONAR
 
 DUZEY = {"kapali": "Kapalı", "hizli": "Hızlı", "guclu": "Güçlü"}
 MODEL = KOK / "modeller"
@@ -43,7 +43,7 @@ class Artirici:
     def __init__(self, duzey):
         self.o = _yukle(duzey)
         if self.o is None:
-            raise RuntimeError("Kalite artırma modeli yok ya da açılamadı. kur.bat'ı çalıştır.")
+            raise RuntimeError(f"Kalite artırma modeli yok ya da açılamadı. {ONAR}")
         self.son = None
         self.adim = lambda o: None      # çok karolu resimde her karodan sonra çağrılır (0-1)
 

@@ -13,3 +13,6 @@ __pycache__/
 .pytest_cache/
 *.tmp
 *.yarim
+
+# kurulum derlemesi (paket/derle.py)
+paket/yapi/

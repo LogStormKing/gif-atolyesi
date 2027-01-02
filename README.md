@@ -9,30 +9,32 @@ Videodan Discord profil resmi (pp) ve banner GIF'i çıkaran Windows uygulaması
 - 480×480 pp ve 1020×360 banner üretir, boyutu 10 MB'ın altında tutar.
 - Sonucu Discord profilinde önizler, istersen Equicord ProfileSets preset'i olarak kaydeder.
 
-Her şey bilgisayarında çalışır, videolar dışarı gönderilmez. İnternet yalnız kurulumda gerekir.
+Her şey bilgisayarında çalışır, videolar dışarı gönderilmez. Kurulduktan sonra internet gerekmez.
 
 ## Kurulum
-Windows 10 ya da 11 ve yaklaşık 1 GB boş yer gerekir. Ekran kartı işi hızlandırır ama şart değildir.
+Windows 10 ya da 11 (64 bit) ve yaklaşık 1 GB boş yer gerekir. Ekran kartı işi hızlandırır ama şart değildir.
 
-1. [Son sürümü indir](https://github.com/LogStormKing/gif-atolyesi/releases/latest) (`GIF_Atolyesi_v….zip`). Zip'e sağ tıklayıp **Tümünü ayıkla** de ve boş bir klasöre çıkar. Uygulama `Yapılacak` ve `Setler` klasörlerini kendi klasörünün yanında kullanır.
-2. `kur.bat`'a çift tıkla, "Hazır" yazana kadar bekle. Python ya da ffmpeg yoksa winget ile yükler, modelleri indirip doğrular. Windows uyarı gösterirse **Ek bilgi**, sonra **Yine de çalıştır** de.
-3. Oluşan **GIF Atölyesi** kısayoluna çift tıkla.
+1. **[GIF_Atolyesi_Kurulum.exe'yi indir](https://github.com/LogStormKing/gif-atolyesi/releases/latest/download/GIF_Atolyesi_Kurulum.exe)**
+2. Çift tıkla. "Windows kişisel bilgisayarınızı korudu" yazarsa **Ek bilgi**'ye, sonra **Yine de çalıştır**'a bas.
+3. Kurulum bitince uygulama açılır. Sonra masaüstündeki ya da Başlat menüsündeki **GIF Atölyesi** ile aç.
 
-İlk seferde "Kurulum tamamlanamadı" derse `kur.bat`'ı bir kez daha çalıştır. Klasörün yerini değiştirirsen `.venv` klasörünü silip yeniden kur.
+Python, ffmpeg ve modeller dosyanın içindedir, başka bir şey kurman gerekmez. Yönetici izni istemez. Uyarı, dosya ücretli bir sertifikayla imzalanmadığı için çıkar; dosyayı [GitHub bu depodaki koddan derler](https://github.com/LogStormKing/gif-atolyesi/actions/workflows/kurulum.yml).
+
+Videolar ve GIF'ler `Videolar\GIF Atölyesi` klasöründe durur. Uygulamayı kaldırmak onları silmez.
 
 ## Belgeler
 - [KULLANIM.md](KULLANIM.md): nasıl kullanılır, kısayollar, sorun giderme
 - [PLAN.md](PLAN.md): yapı, kurallar, sürüm notları, bilinen eksikler
 
-## Testler
-```
-.venv\Scripts\python -m pytest -q testler
-```
+## Kaynaktan çalıştırma (geliştiriciler için)
+Depoyu indir, `kur.bat`'ı çalıştır. Python ya da ffmpeg yoksa winget ile yükler, modelleri indirir, klasöre kısayol koyar. Bu sürüm `Yapılacak` ve `Setler` klasörlerini kendi klasörünün yanında kullanır.
+
+Testler: `.venv\Scripts\python -m pytest -q testler`. Kurulum dosyasını derleme: [paket/derle.py](paket/derle.py).
 
 ## Kullanılan modeller
-Modeller depoda yoktur, `kur.bat` indirir.
+Kurulum dosyasının içinde gelir, depoda yoktur.
 - Yüz ve kafa bulma: [deepghs](https://huggingface.co/deepghs) (MIT)
 - Netleştirme: [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) (BSD-3-Clause)
 
 ## Lisans
-[MIT](LICENSE). İndirilen modeller kendi lisanslarıyla gelir.
+[MIT](LICENSE). Kurulumla gelen ffmpeg (GPL v3), modeller ve kitaplıklar kendi lisanslarıyla dağıtılır: [paket/LISANSLAR.txt](paket/LISANSLAR.txt).

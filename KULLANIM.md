@@ -3,7 +3,7 @@
 Videodan Discord pp ve banner GIF'i çıkarır. **GIF Atölyesi** kısayoluna çift tıkla.
 
 ## Hızlı yol
-1. Videoyu `Yapılacak` klasörüne at ya da pencereye sürükle. Çözümleme kendiliğinden başlar (3 dakikalık video yaklaşık 1 dakika).
+1. Videoyu pencereye sürükle ya da `Yapılacak` klasörüne at (`Videolar\GIF Atölyesi` içinde, üstteki **Yapılacak** düğmesi açar). Çözümleme kendiliğinden başlar (3 dakikalık video yaklaşık 1 dakika).
 2. **Adaylar**'da beğendiklerine tıkla. Uygulamanın iyi bulduklarını işaretli gelir.
 3. **GIF üret**'e bas. Dosyalar `Yapılacak/<set adı>/pp` ve `banner` içine yazılır.
 4. **Üretilenler**'de bak, beğenmediğini sil (Geri Dönüşüm Kutusu'na gider).
@@ -58,12 +58,12 @@ Bir klibe çift tıkla ya da **Düzenle**'ye bas. Değişiklikler kendiliğinden
 Izgarada: oklarla gez, Enter ya da E ile düzenle, Boşluk ile seç, Delete ile adayı sil. Yanlış sildiysen çıkan iletideki **Geri al**'a bas.
 
 ## Sorun olursa
-- Açılmıyorsa `kur.bat`'ı çalıştır. Uygulama penceresi açılamazsa Chrome ya da Edge penceresinde kendiliğinden açılır.
+- Açılmıyorsa [kurulum dosyasını](https://github.com/LogStormKing/gif-atolyesi/releases/latest) indirip yeniden kur; videoların, GIF'lerin ve kayıtların silinmez. Uygulama penceresi açılamazsa Chrome ya da Edge penceresinde kendiliğinden açılır.
 - Ekran kartı kullanılamazsa iş işlemciyle sürer, yalnız yavaşlar. Hangisinin çalıştığı Ayarlar'da yazar.
 - Disk dolar ya da uygulama iş ortasında kapanırsa yarım GIF bırakılmaz; videoyu açıp yeniden **GIF üret**'e bas.
-- Ayrıntılı günlük: `veri/gunluk.txt`.
-- `veri` klasörü uygulamanın çalışma kaydıdır; Ayarlar'dan biten projelerin geçici dosyalarını silebilirsin.
-- Hiçbir şey internete gönderilmez. İnternet yalnız `kur.bat` için gerekir.
+- Ayrıntılı günlük: `%LOCALAPPDATA%\GIF Atolyesi\gunluk.txt`.
+- Aynı klasör uygulamanın çalışma kaydıdır (kaynaktan çalıştırınca `veri` klasörü); Ayarlar'dan biten projelerin geçici dosyalarını silebilirsin.
+- Hiçbir şey internete gönderilmez.
 
 ## Geliştirme
 Testler: `.venv\Scripts\python -m pytest -q testler`. Penceresiz çalıştırma: `.venv\Scripts\python baslat.pyw --sunucu`.
