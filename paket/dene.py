@@ -41,7 +41,8 @@ def sart(x, ne):
 
 
 def gunluk_temiz(veri):
-    g = (veri / "gunluk.txt").read_text(encoding="utf-8")
+    # "EP Error": ekran kartı olmayan bilgisayarda onnxruntime'ın işlemciye geçtiğini bildirmesi, hata değil
+    g = "\n".join(x for x in (veri / "gunluk.txt").read_text(encoding="utf-8").splitlines() if "EP Error" not in x)
     sart(not any(x in g for x in ("Traceback", "açılamadı", "Error")), f"günlükte hata var:\n{g[-3000:]}")
 
 
@@ -89,9 +90,8 @@ def motor(exe, veri, sablon):
         sart(iste(f"karsilastir/{pid}/{ids[0]}/guclu", ham=True)[:4] == b"\x89PNG", "güçlü kalite modeli çalışmadı")
         iste(f"api/uret/{pid}", {"ids": ids})
         bekle(bitti, 300, "GIF üretimi")
-        G = {c["en"] if "en" in c else c["dosya"]: Path(c["dosya"]) for c in iste(f"api/proje/{pid}")["ciktilar"]}
         boylar = set()
-        for f in G.values():
+        for f in (Path(c["dosya"]) for c in iste(f"api/proje/{pid}")["ciktilar"]):
             b = f.read_bytes()
             sart(b[:6] == b"GIF89a" and len(b) < 10e6, f"bozuk GIF: {f}")
             boylar.add((int.from_bytes(b[6:8], "little"), int.from_bytes(b[8:10], "little")))
@@ -127,11 +127,11 @@ def pencere(exe, veri, goruntu):
         ac = time.time() - t
         time.sleep(33)
         sart(s.poll() is None and bul(), "pencere kendiliğinden kapandı")
-        gunluk_temiz(veri)
         if goruntu:
             k = ("Add-Type -A System.Windows.Forms,System.Drawing;$b=[Windows.Forms.Screen]::PrimaryScreen.Bounds;$r=New-Object Drawing.Bitmap $b.Width,$b.Height;"
                  "[Drawing.Graphics]::FromImage($r).CopyFromScreen(0,0,0,0,$r.Size);$r.Save($env:HEDEF)")
             subprocess.run(["powershell", "-NoProfile", "-Command", k], env={**os.environ, "HEDEF": str(Path(goruntu).resolve())}, check=True)
+        gunluk_temiz(veri)
         u32.PostMessageW(w.HWND(h), 0x10, 0, 0)
         bekle(lambda: s.poll() is not None, 20, "pencere kapatılınca sürecin bitmesi")
         return f"pencere tamam: {ac:.1f} saniyede açıldı"
@@ -179,4 +179,5 @@ def main():
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
     main()

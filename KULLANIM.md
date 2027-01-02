@@ -3,7 +3,7 @@
 Videodan Discord pp ve banner GIF'i çıkarır. **GIF Atölyesi** kısayoluna çift tıkla.
 
 ## Hızlı yol
-1. Videoyu pencereye sürükle ya da `Yapılacak` klasörüne at (`Videolar\GIF Atölyesi` içinde, üstteki **Yapılacak** düğmesi açar). Çözümleme kendiliğinden başlar (3 dakikalık video yaklaşık 1 dakika).
+1. Videoyu pencereye sürükle ya da `Yapılacak` klasörüne at (`Videolar\GIF Atölyesi` içinde, sol alttaki **Yapılacak** düğmesi açar). Çözümleme kendiliğinden başlar (3 dakikalık video yaklaşık 1 dakika).
 2. **Adaylar**'da beğendiklerine tıkla. Uygulamanın iyi bulduklarını işaretli gelir.
 3. **GIF üret**'e bas. Dosyalar `Yapılacak/<set adı>/pp` ve `banner` içine yazılır.
 4. **Üretilenler**'de bak, beğenmediğini sil (Geri Dönüşüm Kutusu'na gider).
