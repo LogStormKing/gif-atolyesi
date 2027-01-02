@@ -180,10 +180,13 @@ Yalnız düzeltme:
 - [x] Kurulu sürümde kullanıcının dosyaları `Videolar\GIF Atölyesi`'nde, kayıtlar `%LOCALAPPDATA%\GIF Atolyesi`'nde; güncelleme ve kaldırma onlara dokunmaz
 - [x] Küçük ya da ölçeklemesi yüksek ekranda pencere taşıyor, alttaki düğmeler görünmüyordu; artık büyütülmüş açılır
 
+### 1.3.1
+- [x] Sesi ortasında bozulan video (TikTok'tan indirilenler gibi) "Video çözülemedi" diye reddediliyordu; artık sessiz işleniyor
+
 Yeni sürüm çıkarma: `atolye/__init__.py`'de `SURUM`'u artır, `paket/SURUM_NOTU.md`'yi yaz, `v<sürüm>` etiketini gönder. GitHub derler ve temiz Windows'ta kurup dener. Geçerse dosyayı indirip sürümü aç:
 ```
 gh run download -n kurulum
-gh release create v1.3.0 GIF_Atolyesi_Kurulum.exe --verify-tag --title "GIF Atölyesi v1.3.0" --notes-file paket/SURUM_NOTU.md
+gh release create v1.3.1 GIF_Atolyesi_Kurulum.exe --verify-tag --title "GIF Atölyesi v1.3.1" --notes-file paket/SURUM_NOTU.md
 ```
 Önce denemek için `deneme/…` adlı dala gönder.
 

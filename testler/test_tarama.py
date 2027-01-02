@@ -223,6 +223,17 @@ def test_sesi_cozulemeyen_video_yine_islenir(tmp_path):
     assert len(F) == 60 and ritim.bul(tmp_path / "v.mp4") is None
 
 
+@pytest.mark.parametrize("bozuk", ["1", "if(gt(n,60),1,0)"])
+def test_sesi_yolda_bozulan_video_yine_islenir(tmp_path, bozuk):
+    """Görüntü kareleri gelmeye başladıktan sonra ses düşünce sağlam video da reddediliyordu (TikTok'tan indirilen video)."""
+    y = video_yaz(tmp_path / "a.mp4", sayac(150))
+    ff = [uret.arac("ffmpeg"), "-v", "error", "-y", "-i"]
+    video.calistir([*ff, str(y), "-f", "lavfi", "-i", "sine=d=5", "-c:v", "copy", "-c:a", "aac", "-ac", "2", "-shortest", str(tmp_path / "b.mp4")])
+    video.calistir([*ff, str(tmp_path / "b.mp4"), "-c", "copy", "-bsf:a", f"noise=amount='{bozuk}'", str(tmp_path / "c.mp4")])
+    F = video.vekil_uret(tmp_path / "c.mp4", video.bilgi(tmp_path / "c.mp4"), tmp_path / "v.mp4")
+    assert len(F) == 150 and (tmp_path / "v.mp4").stat().st_size and not list(tmp_path.glob("*.yarim*"))
+
+
 def test_ritim_hatasi_cozumlemeyi_durdurmaz(uyg, monkeypatch):
     u, _ = uyg
     p = projeli(u)

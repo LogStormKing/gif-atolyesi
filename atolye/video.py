@@ -192,7 +192,7 @@ def vekil_uret(yol, b, hedef: Path, ilerleme=None, iptal=None, ses=True):
     birak(p)
     if kod or len(L) < 10:
         gecici.unlink(missing_ok=True)
-        if ses and kod and not L:                       # ses çözülemiyor olabilir; o yalnız ritim için gerekli
+        if ses and kod:         # ses baştan ya da yolda çözülemiyor olabilir; o yalnız ritim için gerekli, görüntü sağlamsa iş sürsün
             return vekil_uret(yol, b, hedef, ilerleme, iptal, False)
         son = (hata[0].decode("utf-8", "replace").strip().splitlines() if hata else []) or [""]
         raise VideoHatasi("Video çözülemedi. " + (son[-1][:200] if kod else "Çok kısa ya da boş."))
