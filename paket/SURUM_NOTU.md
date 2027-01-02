@@ -11,6 +11,7 @@ Windows uyarısı, dosya ücretli bir imza sertifikasıyla imzalanmadığı içi
 ### Değişenler
 - Videolar ve GIF'ler artık **Videolar\GIF Atölyesi** klasöründe durur. Yerini Ayarlar'dan değiştirebilirsin.
 - Masaüstü ve Başlat menüsü kısayolu gelir. Kaldırmak için Ayarlar → Uygulamalar. Kaldırınca videoların ve GIF'lerin silinmez.
+- Küçük ekranlı ya da ölçeklemesi yüksek bilgisayarlarda pencere ekrana sığmıyordu, düzeltildi.
 
 ### Zip sürümünü kullananlar
 Yeni sürüm ayrı bir yere kurulur, eski klasörüne dokunmaz. Eski `Yapılacak` ve `Setler` klasörlerinle sürdürmek için Ayarlar → **Şablon klasörü**'ne onların bulunduğu klasörü yaz.

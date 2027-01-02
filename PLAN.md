@@ -178,6 +178,7 @@ Yalnız düzeltme:
 ### 1.3.0
 - [x] Tek dosyalık kurulum: Python, ffmpeg ve modeller içinde, yönetici izni istemez
 - [x] Kurulu sürümde kullanıcının dosyaları `Videolar\GIF Atölyesi`'nde, kayıtlar `%LOCALAPPDATA%\GIF Atolyesi`'nde; güncelleme ve kaldırma onlara dokunmaz
+- [x] Küçük ya da ölçeklemesi yüksek ekranda pencere taşıyor, alttaki düğmeler görünmüyordu; artık büyütülmüş açılır
 
 Yeni sürüm çıkarma: `atolye/__init__.py`'de `SURUM`'u artır, `paket/SURUM_NOTU.md`'yi yaz, `v<sürüm>` etiketini gönder. GitHub derler, temiz Windows'ta kurup dener, geçerse sürüm sayfasına koyar. Önce denemek için `deneme/…` adlı dala gönder.
 

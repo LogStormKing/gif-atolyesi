@@ -1,5 +1,6 @@
 """GIF Atölyesi giriş noktası. Çift tıkla açılır; --sunucu ile penceresiz çalışır."""
 import ctypes
+import ctypes.wintypes
 import hashlib
 import json
 import os
@@ -77,6 +78,15 @@ def kapatilsin_mi():
         soruluyor.clear()
 
 
+def ekrana_sigar(en, yuk):
+    """Pencere görev çubuğunun dışındaki alana sığar mı? Ölçüler ekran ölçeklemesi (%125, %150) uygulanmadan öncekidir."""
+    u32, r = ctypes.windll.user32, ctypes.wintypes.RECT()
+    if not u32.SystemParametersInfoW(0x30, 0, ctypes.byref(r), 0):
+        return True
+    k = u32.GetDpiForSystem() / 96
+    return en * k <= r.right - r.left and yuk * k <= r.bottom - r.top
+
+
 def tarayici(adres):
     """Pencere kitaplığı çalışmazsa Chrome/Edge uygulama penceresi, o da yoksa varsayılan tarayıcı."""
     for k in ("ProgramFiles(x86)", "ProgramFiles", "LOCALAPPDATA"):
@@ -144,6 +154,7 @@ def main():
                 en, yuk, buyuk = min(max(int(en), 900), 3840), min(max(int(yuk), 600), 2160), bool(buyuk)
             except (OSError, ValueError, TypeError):
                 en, yuk, buyuk = 1360, 880, False
+            buyuk = buyuk or not ekrana_sigar(en, yuk)          # küçük ekranda alttaki düğmeler dışarıda kalmasın
             p = webview.create_window("GIF Atölyesi", adres, width=en, height=yuk, maximized=buyuk, min_size=(900, 600),
                                       background_color="#17141c", text_select=False)
             u.pencere = p

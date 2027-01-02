@@ -175,14 +175,29 @@ def test_ayni_video_yeniden_birakilinca_ikinci_kopya_kalmaz(uyg, tmp_path):
 
 
 # --- kapatma ----------------------------------------------------------------------------
-def test_kapatma_sorusu_ust_uste_acilmaz(monkeypatch, tmp_path):
-    """İş sürerken X'e her basışta yeni bir "Kapatılsın mı?" kutusu açılıyordu."""
+@pytest.fixture
+def baslat(monkeypatch, tmp_path):
     monkeypatch.setenv("ATOLYE_VERI", str(tmp_path / "veri"))
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(sys, "dont_write_bytecode", True)
     yukleyici = importlib.machinery.SourceFileLoader("baslat_deneme", str(ayar_.KOK / "baslat.pyw"))
     b = importlib.util.module_from_spec(importlib.util.spec_from_loader("baslat_deneme", yukleyici))
     yukleyici.exec_module(b)
+    return b
+
+
+@pytest.mark.parametrize("en, yuk, dpi, sigar", [(1920, 1032, 96, True), (1366, 728, 96, False), (1920, 1032, 120, False), (2560, 1392, 144, True)])
+def test_kucuk_ekranda_pencere_tasmaz(baslat, monkeypatch, en, yuk, dpi, sigar):
+    def alan(ne, _, r, __):
+        r._obj.right, r._obj.bottom = en, yuk
+        return 1
+    monkeypatch.setattr(baslat.ctypes, "windll", types.SimpleNamespace(user32=types.SimpleNamespace(SystemParametersInfoW=alan, GetDpiForSystem=lambda: dpi)))
+    assert baslat.ekrana_sigar(1360, 880) is sigar
+
+
+def test_kapatma_sorusu_ust_uste_acilmaz(baslat, monkeypatch):
+    """İş sürerken X'e her basışta yeni bir "Kapatılsın mı?" kutusu açılıyordu."""
+    b = baslat
     soru, one, ic, yanit = [], [], [], [6]
 
     class Sahte:
